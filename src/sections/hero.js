@@ -12,7 +12,6 @@ export function initHeroMask(reduced) {
   if (!hero) return;
 
   const ring = hero.querySelector('.hero__ring');
-  const arts = hero.querySelectorAll('.hero__art');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   const vmin = () => Math.min(window.innerWidth, window.innerHeight);
@@ -32,18 +31,10 @@ export function initHeroMask(reduced) {
   let manualUntil = 0;
 
   if (finePointer) {
-    // Subtle depth: both art layers drift together, so they stay aligned
-    const driftX = gsap.quickTo(arts, 'x', { duration: 1.2, ease: 'power3.out' });
-    const driftY = gsap.quickTo(arts, 'y', { duration: 1.2, ease: 'power3.out' });
-
     hero.addEventListener('pointermove', (e) => {
       client.x = e.clientX;
       client.y = e.clientY;
       if (!hovering) targetR = SMALL();
-      if (!reduced) {
-        driftX((e.clientX / window.innerWidth - 0.5) * -24);
-        driftY((e.clientY / window.innerHeight - 0.5) * -14);
-      }
     });
     hero.addEventListener('pointerleave', () => { targetR = 0; });
     zones.forEach(({ el, size }) => {

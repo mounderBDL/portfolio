@@ -1,0 +1,5 @@
+/* Entry stylesheet for /work/<slug>/ pages */
+@import './tokens.css';
+@import './base.css';
+@import './nav.css';
+@import './project.css';

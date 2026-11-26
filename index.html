@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Page-to-page morph opt-in: must be inline so the browser sees it before anything else loads -->
+  <style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
   <title>Mounder Boudellioua — Software Engineer</title>
   <meta name="description" content="Mounder Boudellioua — Software Engineer, Full-Stack & Mobile Developer." />
   <meta name="theme-color" content="#0b0b0c" />
@@ -19,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Shippori+Mincho:wght@600;800&display=swap" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
 </head>
 <body class="is-loading">
 
@@ -153,7 +156,6 @@
     </section>
 
     <!-- ───────── 弐 · Selected work (pinned horizontal scroll) ───────── -->
-    <!-- TODO: replace placeholder projects with your real ones -->
     <section class="section work" id="work">
       <div class="section__head">
         <span class="section__num" aria-hidden="true">弐</span>
@@ -162,67 +164,10 @@
       </div>
 
       <div class="work__track">
-        <a class="card" href="#" style="--c:#c8102e">
-          <div class="card__media">
-            <div class="card__bg"></div>
-            <span class="card__kanji" aria-hidden="true">月</span>
-            <span class="card__num">01</span>
-          </div>
-          <div class="card__info">
-            <div>
-              <h3 class="card__title">Lunelle</h3>
-              <ul class="card__tags"><li class="tag">Java</li><li class="tag">Spring Boot</li><li class="tag">Docker</li><li class="tag">Caddy</li></ul>
-            </div>
-            <span class="card__year">2026</span>
-          </div>
-        </a>
+        <!-- Cards are generated from src/data/projects.js -->
+        <!--PROJECT_CARDS-->
 
-        <a class="card" href="#" style="--c:#3b3f9e">
-          <div class="card__media">
-            <div class="card__bg"></div>
-            <span class="card__kanji" aria-hidden="true">速</span>
-            <span class="card__num">02</span>
-          </div>
-          <div class="card__info">
-            <div>
-              <h3 class="card__title">Project Name</h3>
-              <ul class="card__tags"><li class="tag">Flutter</li><li class="tag">Firebase</li><li class="tag">Mobile</li></ul>
-            </div>
-            <span class="card__year">2025</span>
-          </div>
-        </a>
-
-        <a class="card" href="#" style="--c:#9a7432">
-          <div class="card__media">
-            <div class="card__bg"></div>
-            <span class="card__kanji" aria-hidden="true">繋</span>
-            <span class="card__num">03</span>
-          </div>
-          <div class="card__info">
-            <div>
-              <h3 class="card__title">Project Name</h3>
-              <ul class="card__tags"><li class="tag">React</li><li class="tag">Node.js</li><li class="tag">PostgreSQL</li></ul>
-            </div>
-            <span class="card__year">2025</span>
-          </div>
-        </a>
-
-        <a class="card" href="#" style="--c:#1f6b66">
-          <div class="card__media">
-            <div class="card__bg"></div>
-            <span class="card__kanji" aria-hidden="true">夢</span>
-            <span class="card__num">04</span>
-          </div>
-          <div class="card__info">
-            <div>
-              <h3 class="card__title">Project Name</h3>
-              <ul class="card__tags"><li class="tag">Next.js</li><li class="tag">TypeScript</li></ul>
-            </div>
-            <span class="card__year">2024</span>
-          </div>
-        </a>
-
-        <a class="card card--end" href="#">
+        <a class="card card--end" href="https://github.com/" target="_blank" rel="noopener"><!-- TODO: your GitHub profile URL -->
           <span class="card--end__jp" aria-hidden="true">もっと</span>
           <span class="card--end__label">More on GitHub <span aria-hidden="true">→</span></span>
         </a>

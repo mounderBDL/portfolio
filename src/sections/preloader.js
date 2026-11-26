@@ -18,7 +18,14 @@ export function runPreloader({ reduced, lenis, fontsReady }) {
     lenis?.start();
   };
 
-  if (!el || reduced) {
+  // Play the full intro once per browser session (not when returning from a project page)
+  let seen = false;
+  try {
+    seen = sessionStorage.getItem('mb:intro') === '1';
+    sessionStorage.setItem('mb:intro', '1');
+  } catch { /* storage blocked — just play it */ }
+
+  if (!el || reduced || seen) {
     finish();
     return Promise.resolve();
   }

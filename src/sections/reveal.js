@@ -1,6 +1,18 @@
 import { gsap } from 'gsap';
 import { SplitText } from 'gsap/SplitText';
 
+/** A block of text that lights up word by word as you scroll through it. */
+export function initWordLight(el, reduced) {
+  if (!el || reduced) return;
+  const split = SplitText.create(el, { type: 'words' });
+  gsap.fromTo(split.words, { opacity: 0.12 }, {
+    opacity: 1,
+    ease: 'none',
+    stagger: 0.1,
+    scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 50%', scrub: true },
+  });
+}
+
 /** Shared reveals: section headings + anything marked [data-reveal]. */
 export function initReveals(reduced) {
   if (reduced) return;

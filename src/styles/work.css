@@ -69,6 +69,41 @@
   letter-spacing: 0.3em;
 }
 
+/* Real cover image (when raw/projects/<slug>/cover.* exists) */
+.card__media picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+.card:hover .card__media picture img { transform: scale(1.06); }
+
+/* Wide screenshots: show the whole image on a matching background */
+.card__media--contain { background: var(--card-bg, var(--ink-2)); }
+.card__media--contain picture img { object-fit: contain; }
+.card__media--contain .card__num { color: var(--ink); }
+
+/* "View project" pill on hover */
+.card__view {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 99px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s, transform 0.5s var(--ease);
+}
+.card:hover .card__view,
+.card:focus-visible .card__view { opacity: 1; transform: none; }
+
 .card__info {
   display: flex;
   justify-content: space-between;
@@ -87,13 +122,6 @@
   flex-wrap: wrap;
   gap: 0.45rem;
   margin-top: 0.7rem;
-}
-.tag {
-  padding: 0.2rem 0.65rem;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  font-size: 0.72rem;
-  color: var(--muted);
 }
 .card__year {
   font-family: var(--f-jp-sans);

@@ -25,6 +25,22 @@ ul { list-style: none; }
 
 .jp { font-family: var(--f-jp-sans); }
 
+/* Pill tag — used by project cards and project pages */
+.tag {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* Cross-page morph (project card → project page cover).
+   The @view-transition opt-in itself is an inline <style> in each page's <head>. */
+::view-transition-group(*) {
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 /* Film grain overlay */
 .grain {
   position: fixed;

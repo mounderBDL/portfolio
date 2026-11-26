@@ -1,4 +1,3 @@
-import './styles/main.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -38,4 +37,30 @@ runPreloader({ reduced, lenis, fontsReady }).then(() => {
   initExperience(reduced);
   initContact(reduced);
   ScrollTrigger.refresh();
+  restorePosition();
+});
+
+/**
+ * Coming back from a project page:
+ *  - "/#work" links land on that section
+ *  - the browser Back button returns to where you were
+ */
+function restorePosition() {
+  const jump = (target) => {
+    if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
+    else if (typeof target === 'number') window.scrollTo(0, target);
+    else target.scrollIntoView();
+  };
+
+  const navEntry = performance.getEntriesByType('navigation')[0];
+  let saved = null;
+  try { saved = sessionStorage.getItem('mb:scroll'); } catch { /* ignore */ }
+
+  const hashTarget = location.hash && document.querySelector(location.hash);
+  if (hashTarget) jump(hashTarget);
+  else if (navEntry?.type === 'back_forward' && saved) jump(Number(saved));
+}
+
+window.addEventListener('pagehide', () => {
+  try { sessionStorage.setItem('mb:scroll', String(window.scrollY)); } catch { /* ignore */ }
 });

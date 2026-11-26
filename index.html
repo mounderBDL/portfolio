@@ -8,6 +8,11 @@
   <meta name="theme-color" content="#0b0b0c" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
+  <!-- Hero art is the largest element: fetch it first -->
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="/images/engineer-1024.avif 1024w, /images/engineer-2048.avif 2048w"
+        imagesizes="(max-width: 899px) 100vw, 50vw" />
+
   <!-- Fonts: Clash Display + Satoshi (Fontshare), Shippori Mincho + Noto Sans JP (Google) -->
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" />
@@ -49,7 +54,26 @@
     <section class="hero" id="top">
       <!-- Visible layer -->
       <div class="hero__layer hero__base">
-        <span class="hero__bgkanji" aria-hidden="true">夢</span>
+        <!-- Engineer scan (visible) -->
+        <div class="hero__art" aria-hidden="true">
+          <picture>
+            <source type="image/avif"
+                    srcset="/images/engineer-1024.avif 1024w, /images/engineer-2048.avif 2048w"
+                    sizes="(max-width: 899px) 100vw, 50vw" />
+            <img class="hero__img hero__img--engineer"
+                 src="/images/engineer-1024.webp"
+                 srcset="/images/engineer-1024.webp 1024w, /images/engineer-2048.webp 2048w"
+                 sizes="(max-width: 899px) 100vw, 50vw"
+                 width="1024" height="1024" alt="" fetchpriority="high" draggable="false" />
+          </picture>
+          <span class="hero__scan"></span>
+          <span class="hero__boot"></span>
+          <span class="hero__label hero__label--katana">katana.ts</span>
+          <span class="hero__label hero__label--kabuto">&lt;Kabuto /&gt;</span>          <div class="hero__code"><div class="hero__code-dots"><i></i><i></i><i></i></div><span class="k">const</span> me = {
+  role: <span class="s">'engineer'</span>,
+  way:  <span class="s">'bushidō'</span>,
+};<span class="cursor">▍</span></div>
+        </div>
         <div class="hero__inner">
           <p class="hero__eyebrow">Software Engineer — Full-Stack &amp; Mobile Developer</p>
           <h1 class="hero__title">
@@ -65,7 +89,21 @@
 
       <!-- Hidden layer, revealed through the cursor mask -->
       <div class="hero__layer hero__reveal" aria-hidden="true">
-        <span class="hero__bgkanji">創</span>
+        <!-- Cyber samurai (revealed) -->
+        <div class="hero__art">
+          <span class="hero__sun"></span>
+          <picture>
+            <source type="image/avif"
+                    srcset="/images/samurai-1024.avif 1024w, /images/samurai-2048.avif 2048w"
+                    sizes="(max-width: 899px) 100vw, 50vw" />
+            <img class="hero__img hero__img--samurai"
+                 src="/images/samurai-1024.webp"
+                 srcset="/images/samurai-1024.webp 1024w, /images/samurai-2048.webp 2048w"
+                 sizes="(max-width: 899px) 100vw, 50vw"
+                 width="1024" height="1024" alt="" draggable="false" />
+          </picture>
+          <span class="hero__visor"></span>
+        </div>
         <div class="hero__inner">
           <p class="hero__eyebrow">ソフトウェアエンジニア — フルスタック &amp; モバイル</p>
           <div class="hero__title hero__title--jp">
@@ -75,6 +113,9 @@
           <p class="hero__sub">API から、最後のピクセルまで。</p>
         </div>
       </div>
+
+      <!-- Glowing ring around the reveal circle -->
+      <div class="hero__ring" aria-hidden="true"></div>
     </section>
 
     <!-- ───────── 壱 · About ───────── -->

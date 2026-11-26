@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mounder Boudellioua — Software Engineer</title>
+  <meta name="description" content="Mounder Boudellioua — Software Engineer, Full-Stack & Mobile Developer." />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <!-- Fonts: Clash Display + Satoshi (Fontshare), Shippori Mincho + Noto Sans JP (Google) -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Shippori+Mincho:wght@600;800&display=swap" />
+</head>
+<body class="is-loading">
+
+  <!-- ───────── Preloader: counter + kanji flash, then shoji doors slide open ───────── -->
+  <div class="preloader" aria-hidden="true">
+    <div class="shoji shoji--left"></div>
+    <div class="shoji shoji--right"></div>
+    <div class="preloader__center">
+      <span class="preloader__kanji">墨</span>
+      <span class="preloader__count">000</span>
+    </div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ───────── Nav ───────── -->
+  <header class="nav">
+    <a href="#top" class="hanko" aria-label="Mounder Boudellioua — home">
+      <span>ム</span><span>ブ</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="#about"><span class="jp">私</span>About</a></li>
+        <li><a href="#work"><span class="jp">作品</span>Work</a></li>
+        <li><a href="#experience"><span class="jp">経歴</span>Experience</a></li>
+        <li><a href="#contact"><span class="jp">連絡</span>Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ───────── 00 · Hero with cursor mask reveal ───────── -->
+    <section class="hero" id="top">
+      <!-- Visible layer -->
+      <div class="hero__layer hero__base">
+        <span class="hero__bgkanji" aria-hidden="true">夢</span>
+        <div class="hero__inner">
+          <p class="hero__eyebrow">Software Engineer — Full-Stack &amp; Mobile Developer</p>
+          <h1 class="hero__title">
+            <span class="line">Mounder</span>
+            <span class="line">Boudellioua</span>
+          </h1>
+          <p class="hero__sub">I build full-stack web platforms and mobile apps — from the API to the last pixel.</p>
+        </div>
+        <div class="hero__scroll"><i></i><span>スクロール · Scroll</span></div>
+        <div class="hero__hint">カーソルを動かして · Move your cursor</div>
+        <div class="hero__side">ポートフォリオ ・ 二〇二六</div>
+      </div>
+
+      <!-- Hidden layer, revealed through the cursor mask -->
+      <div class="hero__layer hero__reveal" aria-hidden="true">
+        <span class="hero__bgkanji">創</span>
+        <div class="hero__inner">
+          <p class="hero__eyebrow">ソフトウェアエンジニア — フルスタック &amp; モバイル</p>
+          <div class="hero__title hero__title--jp">
+            <span class="line">ムンデル</span>
+            <span class="line">ブデリウア</span>
+          </div>
+          <p class="hero__sub">API から、最後のピクセルまで。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 壱 · About ───────── -->
+    <section class="section about" id="about">
+      <span class="section__side" aria-hidden="true">私について</span>
+      <div class="section__head">
+        <span class="section__num" aria-hidden="true">壱</span>
+        <h2 class="section__title">About</h2>
+        <span class="section__jp" aria-hidden="true">私について</span>
+      </div>
+
+      <p class="about__text">
+        I'm a software engineer who builds <em>full-stack</em> web platforms and <em>mobile</em> apps.
+        I care about clean architecture under the hood and motion that feels alive on the surface —
+        the same way a great anime cares about every single frame.
+      </p>
+
+      <div class="about__pillars">
+        <div class="pillar" data-reveal>
+          <span class="pillar__jp">表</span>
+          <h3>Front-end</h3>
+          <p>Fast, accessible interfaces with smooth, intentional motion.</p>
+        </div>
+        <div class="pillar" data-reveal>
+          <span class="pillar__jp">裏</span>
+          <h3>Back-end</h3>
+          <p>Solid APIs, databases and deployments that stay up and scale.</p>
+        </div>
+        <div class="pillar" data-reveal>
+          <span class="pillar__jp">携</span>
+          <h3>Mobile</h3>
+          <p>Native-feeling apps for iOS and Android, built to ship.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 弐 · Selected work (pinned horizontal scroll) ───────── -->
+    <!-- TODO: replace placeholder projects with your real ones -->
+    <section class="section work" id="work">
+      <div class="section__head">
+        <span class="section__num" aria-hidden="true">弐</span>
+        <h2 class="section__title">Selected Work</h2>
+        <span class="section__jp" aria-hidden="true">作品</span>
+      </div>
+
+      <div class="work__track">
+        <a class="card" href="#" style="--c:#c8102e">
+          <div class="card__media">
+            <div class="card__bg"></div>
+            <span class="card__kanji" aria-hidden="true">月</span>
+            <span class="card__num">01</span>
+          </div>
+          <div class="card__info">
+            <div>
+              <h3 class="card__title">Lunelle</h3>
+              <ul class="card__tags"><li class="tag">Java</li><li class="tag">Spring Boot</li><li class="tag">Docker</li><li class="tag">Caddy</li></ul>
+            </div>
+            <span class="card__year">2026</span>
+          </div>
+        </a>
+
+        <a class="card" href="#" style="--c:#3b3f9e">
+          <div class="card__media">
+            <div class="card__bg"></div>
+            <span class="card__kanji" aria-hidden="true">速</span>
+            <span class="card__num">02</span>
+          </div>
+          <div class="card__info">
+            <div>
+              <h3 class="card__title">Project Name</h3>
+              <ul class="card__tags"><li class="tag">Flutter</li><li class="tag">Firebase</li><li class="tag">Mobile</li></ul>
+            </div>
+            <span class="card__year">2025</span>
+          </div>
+        </a>
+
+        <a class="card" href="#" style="--c:#9a7432">
+          <div class="card__media">
+            <div class="card__bg"></div>
+            <span class="card__kanji" aria-hidden="true">繋</span>
+            <span class="card__num">03</span>
+          </div>
+          <div class="card__info">
+            <div>
+              <h3 class="card__title">Project Name</h3>
+              <ul class="card__tags"><li class="tag">React</li><li class="tag">Node.js</li><li class="tag">PostgreSQL</li></ul>
+            </div>
+            <span class="card__year">2025</span>
+          </div>
+        </a>
+
+        <a class="card" href="#" style="--c:#1f6b66">
+          <div class="card__media">
+            <div class="card__bg"></div>
+            <span class="card__kanji" aria-hidden="true">夢</span>
+            <span class="card__num">04</span>
+          </div>
+          <div class="card__info">
+            <div>
+              <h3 class="card__title">Project Name</h3>
+              <ul class="card__tags"><li class="tag">Next.js</li><li class="tag">TypeScript</li></ul>
+            </div>
+            <span class="card__year">2024</span>
+          </div>
+        </a>
+
+        <a class="card card--end" href="#">
+          <span class="card--end__jp" aria-hidden="true">もっと</span>
+          <span class="card--end__label">More on GitHub <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+
+      <div class="work__progress" aria-hidden="true"><div class="work__bar"></div></div>
+    </section>
+
+    <!-- ───────── 参 · Skills (velocity marquee) ───────── -->
+    <section class="section skills" id="skills">
+      <div class="section__head">
+        <span class="section__num" aria-hidden="true">参</span>
+        <h2 class="section__title">Toolkit</h2>
+        <span class="section__jp" aria-hidden="true">技術</span>
+      </div>
+
+      <div class="marquee">
+        <div class="marquee__row">
+          <div class="marquee__inner">
+            <span class="marquee__item">Java</span>
+            <span class="marquee__item">Spring Boot</span>
+            <span class="marquee__item">React</span>
+            <span class="marquee__item">Next.js</span>
+            <span class="marquee__item">TypeScript</span>
+            <span class="marquee__item">Node.js</span>
+            <span class="marquee__item">Flutter</span>
+            <span class="marquee__item">Kotlin</span>
+            <span class="marquee__item">PostgreSQL</span>
+            <span class="marquee__item">Docker</span>
+          </div>
+        </div>
+        <div class="marquee__row marquee__row--outline">
+          <div class="marquee__inner">
+            <span class="marquee__item">Web Apps</span>
+            <span class="marquee__item">Mobile Apps</span>
+            <span class="marquee__item">REST APIs</span>
+            <span class="marquee__item">UI Motion</span>
+            <span class="marquee__item">Cloud &amp; DevOps</span>
+            <span class="marquee__item">Databases</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 肆 · Experience (self-drawing timeline) ───────── -->
+    <!-- TODO: replace with your real experience -->
+    <section class="section experience" id="experience">
+      <span class="section__side" aria-hidden="true">経歴</span>
+      <div class="section__head">
+        <span class="section__num" aria-hidden="true">肆</span>
+        <h2 class="section__title">Experience</h2>
+        <span class="section__jp" aria-hidden="true">経歴</span>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline__line"><div class="timeline__progress"></div></div>
+
+        <article class="job">
+          <span class="job__date">20XX — Present</span>
+          <div>
+            <h3 class="job__role">Software Engineer</h3>
+            <p class="job__company">Company Name</p>
+            <p class="job__desc">Building and shipping full-stack web platforms and mobile apps, from API design to deployment.</p>
+          </div>
+        </article>
+
+        <article class="job">
+          <span class="job__date">20XX — 20XX</span>
+          <div>
+            <h3 class="job__role">Full-Stack Developer</h3>
+            <p class="job__company">Company Name</p>
+            <p class="job__desc">Developed web applications end to end — databases, REST APIs and responsive front-ends.</p>
+          </div>
+        </article>
+
+        <article class="job">
+          <span class="job__date">20XX — 20XX</span>
+          <div>
+            <h3 class="job__role">Mobile Developer</h3>
+            <p class="job__company">Company Name</p>
+            <p class="job__desc">Created cross-platform mobile apps with a focus on performance and smooth UX.</p>
+          </div>
+        </article>
+
+        <article class="job">
+          <span class="job__date">20XX — 20XX</span>
+          <div>
+            <h3 class="job__role">Degree in Computer Science</h3>
+            <p class="job__company">University Name</p>
+            <p class="job__desc">Software engineering, algorithms and systems.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────── 伍 · Contact ───────── -->
+    <section class="section contact" id="contact">
+      <div class="section__head">
+        <span class="section__num" aria-hidden="true">伍</span>
+        <h2 class="section__title">Contact</h2>
+        <span class="section__jp" aria-hidden="true">連絡</span>
+      </div>
+
+      <div>
+        <p class="contact__big" lang="ja">よろしく<span class="contact__dot" aria-hidden="true"></span></p>
+        <div class="contact__row">
+          <p class="contact__lead" data-reveal>Have a project in mind? Let's build something together.</p>
+          <!-- TODO: put your real email here -->
+          <div class="magnetic-wrap">
+            <a class="magnetic" href="mailto:hello@example.com">
+              <span class="magnetic__label">Say hello<small class="jp">連絡する</small></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>© 2026 Mounder Boudellioua</span>
+        <!-- TODO: put your real profile links here -->
+        <ul class="footer__links">
+          <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:hello@example.com">Email</a></li>
+        </ul>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

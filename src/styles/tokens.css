@@ -1,0 +1,24 @@
+/* ── Tokyo Ink theme tokens ── */
+:root {
+  /* Colour */
+  --ink: #0b0b0c;          /* page background */
+  --ink-2: #141416;        /* raised surfaces */
+  --paper: #efe9df;        /* main text, rice paper */
+  --muted: #8a857d;        /* secondary text */
+  --red: #c8102e;          /* hanko red accent */
+  --red-soft: rgba(200, 16, 46, 0.18);
+  --line: rgba(239, 233, 223, 0.12);
+
+  /* Type */
+  --f-display: 'Clash Display', 'Helvetica Neue', Arial, sans-serif;
+  --f-body: 'Satoshi', 'Helvetica Neue', Arial, sans-serif;
+  --f-jp: 'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+  --f-jp-sans: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+
+  /* Layout */
+  --gutter: clamp(16px, 4vw, 56px);
+  --section-y: clamp(96px, 14vw, 200px);
+
+  /* Motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}

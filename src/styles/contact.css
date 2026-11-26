@@ -1,0 +1,82 @@
+.contact {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 28px;
+}
+
+.contact__big {
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;            /* clips the character-rise */
+  font-family: var(--f-jp);
+  font-weight: 800;
+  font-size: clamp(4.5rem, 19vw, 18rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.contact__dot {
+  width: 0.14em;
+  height: 0.14em;
+  margin: 0 0 0.22em 0.08em;
+  border-radius: 50%;
+  background: var(--red);
+  flex: none;
+}
+
+.contact__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: clamp(24px, 3vw, 48px);
+}
+.contact__lead {
+  max-width: 18ch;
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 3vw, 2.8rem);
+  line-height: 1.1;
+}
+
+/* Magnetic button — the wrapper widens the "pull" zone */
+.magnetic-wrap { padding: 32px; margin: -32px; }
+.magnetic {
+  display: grid;
+  place-items: center;
+  width: clamp(140px, 14vw, 200px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--paper);
+  text-align: center;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  transition: background 0.4s, color 0.4s;
+}
+.magnetic:hover { background: var(--paper); color: var(--ink); }
+.magnetic__label { display: flex; flex-direction: column; gap: 2px; }
+.magnetic__label small {
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  opacity: 0.75;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: clamp(64px, 8vw, 120px);
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.footer__links { display: flex; gap: 1.5rem; }
+.footer a { transition: color 0.3s; }
+.footer a:hover { color: var(--red); }

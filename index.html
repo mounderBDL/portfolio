@@ -212,9 +212,12 @@
       </div>
     </section>
 
+    <!-- Experience (light) + Contact share a layer: Experience sticks and sinks
+         back while the rounded Contact sheet slides over it (sections/layer.js) -->
+    <div class="layer">
     <!-- ───────── 肆 · Experience (self-drawing timeline) ───────── -->
     <!-- TODO: replace with your real experience -->
-    <section class="section experience" id="experience">
+    <section class="section section--light experience layer__under" id="experience" data-theme="light">
       <span class="section__side" aria-hidden="true">経歴</span>
       <div class="section__head">
         <span class="section__num" aria-hidden="true">肆</span>
@@ -264,7 +267,7 @@
     </section>
 
     <!-- ───────── 伍 · Contact ───────── -->
-    <section class="section contact" id="contact">
+    <section class="section section--dark contact layer__over" id="contact" data-theme="dark">
       <div class="section__head">
         <span class="section__num" aria-hidden="true">伍</span>
         <h2 class="section__title">Contact</h2>
@@ -295,6 +298,7 @@
         <a href="#top">Back to top ↑</a>
       </footer>
     </section>
+    </div>
   </main>
 
   <script type="module" src="/src/main.js"></script>

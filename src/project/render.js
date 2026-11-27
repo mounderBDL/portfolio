@@ -96,7 +96,7 @@ function renderGallery(p, hasImage) {
 export function renderNav({ home, light = false }) {
   const h = home ? '' : '/';
   return `
-  <header class="nav${light ? ' nav--light' : ''}">
+  <header class="nav${light ? ' nav--on-dark' : ''}">
     <a href="${home ? '#top' : '/'}" class="hanko" aria-label="Mounder Boudellioua — home"><span>ム</span><span>ブ</span></a>
     <nav aria-label="Main">
       <ul class="nav__links">
@@ -146,7 +146,7 @@ export function renderProjectPage(projects, index, { hasImage }) {
 
   <main class="project" id="top" style="--c:${p.color}">
     <!-- ───────── Hero: a card with the cover as its background (the home card grows into it) ───────── -->
-    <section class="p-hero">
+    <section class="p-hero" data-theme="dark">
       <div class="p-hero__card">
         <figure class="p-hero__bg" style="view-transition-name: project-${esc(p.slug)}">
           <div class="p-hero__media">
@@ -188,8 +188,11 @@ export function renderProjectPage(projects, index, { hasImage }) {
       </div>
     </section>
 
+    <!-- Gallery + Highlights share a wrapper: the gallery sticks inside it while
+         Highlights slides over, and is released when the wrapper ends -->
+    <div class="layer">
     <!-- ───────── 弐 Gallery ───────── -->
-    <section class="section p-gallery">
+    <section class="section p-gallery layer__under">
       <div class="section__head">
         <span class="section__num" aria-hidden="true">弐</span>
         <h2 class="section__title">Gallery</h2>
@@ -199,7 +202,7 @@ export function renderProjectPage(projects, index, { hasImage }) {
     </section>
 
     <!-- ───────── 参 Highlights ───────── -->
-    <section class="section p-features">
+    <section class="section section--dark p-features layer__over" data-theme="dark">
       <div class="section__head">
         <span class="section__num" aria-hidden="true">参</span>
         <h2 class="section__title">Highlights</h2>
@@ -214,6 +217,7 @@ export function renderProjectPage(projects, index, { hasImage }) {
         </li>`).join('')}
       </ol>
     </section>
+    </div>
 
     <!-- ───────── 肆 Stack ───────── -->
     <section class="section p-stack">

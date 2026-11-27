@@ -3,7 +3,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 
 import { initSmoothScroll } from './sections/smooth.js';
-import { initNav } from './sections/nav.js';
+import { initNav, initNavTheme } from './sections/nav.js';
+import { initLayers } from './sections/layer.js';
 import { runPreloader } from './sections/preloader.js';
 import { initHeroMask, heroIntro } from './sections/hero.js';
 import { initReveals } from './sections/reveal.js';
@@ -36,6 +37,8 @@ runPreloader({ reduced, lenis, fontsReady }).then(() => {
   initSkills(lenis, reduced);
   initExperience(reduced);
   initContact(reduced);
+  initLayers(reduced);
+  initNavTheme();
   ScrollTrigger.refresh();
   restorePosition();
 });

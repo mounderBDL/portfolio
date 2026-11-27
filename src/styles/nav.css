@@ -8,9 +8,13 @@
   justify-content: space-between;
   align-items: center;
   padding: 20px var(--gutter);
-  transition: transform 0.6s var(--ease);
+  transition: transform 0.6s var(--ease), color 0.4s;
 }
 .nav.is-hidden { transform: translateY(-120%); }
+
+/* Set by initNavTheme() from the section under the nav */
+.nav--on-dark { color: #efe9df; }
+.nav--on-light { color: #0b0b0c; }
 
 /* Hanko stamp logo */
 .hanko {

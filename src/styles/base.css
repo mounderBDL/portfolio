@@ -113,6 +113,45 @@ ul { list-style: none; }
   .section__jp { display: none; }
 }
 
+/* ── Section themes: flip the tokens so everything inside follows ── */
+.section--light {
+  --ink: #efe9df;
+  --ink-2: #e4dccf;
+  --paper: #0b0b0c;
+  --muted: #6b665e;
+  --line: rgba(11, 11, 12, 0.14);
+  background: var(--ink);
+  color: var(--paper);
+}
+.section--dark {
+  --ink: #0b0b0c;
+  --ink-2: #141416;
+  --paper: #efe9df;
+  --muted: #8a857d;
+  --line: rgba(239, 233, 223, 0.12);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ── Layer effect (see sections/layer.js) ──
+   The under-section sticks and sinks back; the over-section is a rounded
+   sheet sliding up on top of it. */
+.layer { position: relative; }
+.layer__under {
+  position: sticky;
+  top: var(--stick, 0px);
+  z-index: 1;
+  transform-origin: 50% 0%;
+  will-change: transform, opacity;
+}
+.layer__over {
+  position: relative;
+  z-index: 2;
+  border-radius: clamp(28px, 4vw, 64px) clamp(28px, 4vw, 64px) 0 0;
+  background: var(--ink);
+  box-shadow: 0 -30px 60px -30px rgba(11, 11, 12, 0.35);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;

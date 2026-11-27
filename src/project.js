@@ -3,7 +3,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 
 import { initSmoothScroll } from './sections/smooth.js';
-import { initNav } from './sections/nav.js';
+import { initNav, initNavTheme } from './sections/nav.js';
+import { initLayers } from './sections/layer.js';
 import { initReveals, initWordLight } from './sections/reveal.js';
 import { initLightbox } from './project/lightbox.js';
 import { initGallery } from './project/gallery.js';
@@ -14,16 +15,10 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lenis = initSmoothScroll(reduced);
 initNav(lenis);
 initLightbox(lenis);
+initNavTheme();
+initLayers(reduced);
 
-// Light nav text while it sits over the dark hero, dark text after
-ScrollTrigger.create({
-  trigger: '.p-hero',
-  start: 'top top',
-  end: 'bottom top+=80',
-  toggleClass: { targets: '.nav', className: 'nav--light' },
-});
-
-const fontsReady =document.fonts ? document.fonts.ready : Promise.resolve();
+const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
 
 fontsReady.then(() => {
   initReveals(reduced);

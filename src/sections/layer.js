@@ -25,11 +25,16 @@ export function initLayers(reduced) {
     ScrollTrigger.addEventListener('refreshInit', setStick);
 
     if (reduced) return;
-    gsap.fromTo(under, { scale: 1, opacity: 1 }, {
-      scale: 0.92,
-      opacity: 0.35,
-      ease: 'none',
+    const dim = document.createElement('div');
+    dim.className = 'layer__dim';
+    dim.setAttribute('aria-hidden', 'true');
+    under.appendChild(dim);
+
+    gsap.timeline({
+      defaults: { ease: 'none' },
       scrollTrigger: { trigger: over, start: 'top bottom', end: 'top top', scrub: 0.4 },
-    });
+    })
+      .fromTo(under, { scale: 1 }, { scale: 0.92 }, 0)
+      .fromTo(dim, { opacity: 0 }, { opacity: 0.55 }, 0);
   });
 }

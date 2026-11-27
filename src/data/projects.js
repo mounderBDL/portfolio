@@ -1,26 +1,3 @@
-/**
- * ─────────────────────────────────────────────────────────────
- *  PROJECTS — the single source of truth.
- *  Edit this file to change the home page cards AND the project
- *  pages (/work/<slug>/). Order here = order on the site.
- *
- *  Images: put raw files in  raw/projects/<slug>/<file>.png|jpg
- *  then run  npm run images . Any image that doesn't exist yet
- *  shows a styled placeholder telling you which file to add.
- *
- *  Fields
- *    slug        URL part → /work/<slug>/
- *    kanji       big background character on the card + page
- *    color       accent glow for the placeholders
- *    live/repo   URLs, or null to hide the button
- *    cover       image file name (any landscape ratio; shown in full on the page)
- *    cardFit     optional: 'contain' shows the whole cover inside the home card
- *                instead of cropping it (good for wide screenshots)
- *    cardBg      optional: background colour behind a 'contain' cover
- *    gallery     kind: 'desktop' (browser frame) | 'mobile' (phone frame)
- *                Consecutive mobile shots are shown side by side.
- * ─────────────────────────────────────────────────────────────
- */
 export const projects = [
   {
     slug: 'lunelle',
@@ -28,36 +5,51 @@ export const projects = [
     kanji: '月',
     color: '#c8102e',
     year: '2026',
-    tagline: 'TODO — One-line description of Lunelle: what it is and who it is for.',
+    tagline: 'An online perfume shop for an Algerian brand, with cash-on-delivery checkout and a private admin dashboard gives complete control to run the shop.',
     role: 'Full-Stack Developer',
     type: 'Web platform',
     stack: ['Next.js', 'Spring Boot', 'PostgreSQL', 'Docker'],
-    live: 'https://example.com',          // TODO: real URL, or null
-    repo: null,                            // TODO: GitHub URL if public
+    live: 'https://lunelle.cloud',         
+    repo: null,                            
     cover: 'cover',
     cardFit: 'contain',
     cardBg: '#f3e9d8',
     overview: [
-      'TODO — The problem. What did the client or users need, and why did it matter?',
-      'TODO — What you built. The main parts of the platform and the decisions behind them.',
+      'Lunelle is a young Algerian perfume brand selling perfrumary products.',
+      'The owner needed a real shop of her own not a generic template, all in one place to run orders, stock and costs and full control over the website without a developer.',
+      'I designed and built the whole platform on my own: a French and English storefront with all needed details, a guest checkout made for cash on delivery, an owner and staff studio(dashboard), and a direct connection to the delivery agency service through API.',
     ],
     gallery: [
-      { file: 'desktop-1', kind: 'desktop', caption: 'TODO — Home page' },
-      { file: 'desktop-2', kind: 'desktop', caption: 'TODO — Product / catalogue page' },
+      { file: 'desktop-1', kind: 'desktop', caption: 'Home page' },
+      { file: 'desktop-2', kind: 'desktop', caption: 'Lunelle studio (home screen)' },
       { file: 'mobile-1', kind: 'mobile', caption: 'TODO — Mobile home' },
       { file: 'mobile-2', kind: 'mobile', caption: 'TODO — Mobile menu' },
       { file: 'mobile-3', kind: 'mobile', caption: 'TODO — Mobile detail' },
-      { file: 'desktop-3', kind: 'desktop', caption: 'TODO — Admin dashboard' },
+      { file: 'desktop-3', kind: 'desktop', caption: 'Lunelle studio (products screen)' },
+      { file: 'desktop-4', kind: 'desktop', caption: 'Lunelle studio (orders screen)' },
     ],
     features: [
-      { title: 'TODO — Feature one', text: 'TODO — What it does, and the interesting technical part behind it.' },
-      { title: 'TODO — Feature two', text: 'TODO — A challenge you hit and how you solved it.' },
-      { title: 'TODO — Feature three', text: 'TODO — Something about performance, security or UX.' },
-      { title: 'Containerised deployment', text: 'TODO — Dockerised services behind Caddy on a VPS, built and published by GitHub Actions, with automated database backups.' },
+      {
+        title: 'User friendly UI',
+        text: 'The website has a modern and simple UI to give customers an easy navigation and checkout with the best experience with EN/FR languages',
+      },
+      {
+        title: 'Checkout built for Algeria',
+        text: 'Guest checkout with cash on delivery only. Customers provide the necessary info then confirm the checkout. Delivery fees are calculated per wilaya, and an idempotency key on every order stops a double tap from creating two orders.',
+      },
+      {
+        title: 'Delivery agency API integration',
+        text: 'One button creates the parcel directly to the delivery agency account for a confirmed order and saves its tracking number on the order. A sync tool imports all wilayas, communes, offices and delivery fees from the API, pacing its requests and retrying when the API rate limit is hit, so the delivery data never has to be typed by hand.',
+      },
+      {
+        title: 'A studio with real numbers',
+        text: 'A private studio for the owner and her staff, with permissions enforced on the server: staff handle orders, and only the owner sees costs and profit. It covers order editing, stock history, statistics and monthly costs, with net profit computed on delivered orders only.',
+      },
+      { title: 'Containerised deployment', text: 'Dockerised services behind Caddy on a VPS, built and published by GitHub Actions, with automated database backups.' },
     ],
     stackGroups: [
-      { label: 'Front-end', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Zustand', 'next-intl'] },
-      { label: 'Back-end', items: ['Java', 'Spring Boot', 'Spring Security', 'Spring Data JPA', 'Flyway', 'PostgreSQL'] },
+      { label: 'Front-end', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'] },
+      { label: 'Back-end', items: ['Java', 'Spring Boot', 'Flyway', 'PostgreSQL'] },
       { label: 'Infra', items: ['Docker', 'Docker Compose', 'Caddy', 'GitHub Actions', 'GHCR'] },
     ],
     architecture: 'Next.js → Spring Boot REST API → PostgreSQL · Docker Compose · Caddy on a VPS',

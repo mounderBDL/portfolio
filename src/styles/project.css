@@ -204,7 +204,6 @@
 .btn--primary:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 
 /* Images that fill their frame */
-.shot__open img,
 .p-next__media img {
   position: absolute;
   inset: 0;
@@ -253,116 +252,90 @@
   letter-spacing: -0.01em;
 }
 
-/* ── Gallery: horizontal swipe ──
-   --h is the screenshot height; every slide is sized from it so browser
-   and phone frames line up. */
-.gallery { --h: min(56vh, 40vw); }
+/* ── Gallery: 3D fly-to scene ──
+   Pictures stand on an arc around the viewer (positions computed in
+   project/gallery.js). Clicking one flies the camera to it.
+   Every picture keeps its real shape (--ar = width / height, set in the
+   markup) and is fitted inside the same box when zoomed in:
+   --gw = max width · --gh = max height. Nothing is cropped. */
+.gallery {
+  --gw: min(64vw, 980px);
+  --gh: min(calc(var(--gw) * 0.75), 70svh);
+}
 
-.gallery__track {
+.gallery__stage {
   position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(16px, 2.5vw, 40px);
+  height: min(calc(var(--gh) + 140px), 92svh);
   margin-inline: calc(var(--gutter) * -1);
-  padding: 8px var(--gutter) 28px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--gutter);
-  scrollbar-width: none;
+  overflow: hidden;
   cursor: grab;
+  touch-action: pan-y;           /* vertical scroll stays native, horizontal drags browse */
   user-select: none;
   -webkit-user-select: none;
 }
-.gallery__track::-webkit-scrollbar { display: none; }
-.gallery__track:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
-.gallery__track img { -webkit-user-drag: none; }
-.gallery__track.is-dragging { scroll-snap-type: none; cursor: grabbing; }
-.gallery__track.is-dragging .shot__open { cursor: grabbing; }
+.gallery__stage.is-dragging { cursor: grabbing; }
+.gallery__stage img { -webkit-user-drag: none; }
 
-.shot {
-  flex: none;
-  width: min-content;            /* captions wrap to the frame width */
-  margin: 0;
-  scroll-snap-align: start;
-}
-.shot figcaption {
-  margin-top: 14px;
-  font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
-  font-size: 0.75rem;
-  color: var(--muted);
+.gallery__scene {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
-.shot__open {
+.g-item {
+  --w: min(var(--gw), calc(var(--gh) * var(--ar, 1.6)));
+  position: absolute;
+  width: var(--w);
+  height: calc(var(--w) / var(--ar, 1.6));
+  margin: calc(var(--w) / var(--ar, 1.6) / -2) 0 0 calc(var(--w) / -2);   /* centred on the scene origin */
+  backface-visibility: hidden;
+}
+
+.g-item__btn {
   position: relative;
   display: block;
+  width: 100%;
+  height: 100%;
   padding: 0;
   border: 0;
+  border-radius: 12px;
+  overflow: hidden;
   background: var(--ink-2);
+  box-shadow: 0 12px 24px -16px rgba(11, 11, 12, 0.4);
   cursor: zoom-in;
-  overflow: hidden;
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 200ms ease;
 }
-.shot__open:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
-
-/* Browser frame */
-.browser {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #f7f3ec;
-  box-shadow: 0 30px 60px -30px rgba(11, 11, 12, 0.35);
-}
-.browser__bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 14px;
-  border-bottom: 1px solid var(--line);
-}
-.browser__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); opacity: 0.4; }
-.browser__bar i:first-child { background: var(--red); opacity: 1; }
-.browser__bar span {
-  margin: 0 auto;
-  padding: 3px 16px;
-  border-radius: 99px;
-  background: var(--ink);
-  font-size: 0.7rem;
-  color: var(--muted);
-}
-.browser .shot__open { height: var(--h); width: calc(var(--h) * 1.6); }
-
-/* Phone frame: same total height as a browser frame (bar 36px + 2px border) */
-.phone {
-  position: relative;
-  overflow: hidden;
-  border: 8px solid #1d1d20;
-  border-radius: 38px;
-  background: var(--ink-2);
-  box-shadow: 0 30px 60px -30px rgba(11, 11, 12, 0.45);
-}
-.phone::before {           /* dynamic-island pill */
-  content: '';
+.g-item__btn img {
   position: absolute;
-  top: 10px;
-  left: 50%;
-  z-index: 2;
-  width: 32%;
-  height: 18px;
-  margin-left: -16%;
-  border-radius: 99px;
-  background: var(--night);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* the box has the picture's own shape, so nothing is cut */
 }
-.phone .shot__open { height: calc(var(--h) + 22px); width: calc((var(--h) + 22px) * 9 / 19.5); }
-.phone .ph__kanji { font-size: clamp(3rem, 7vw, 6rem); }
-.phone .ph__label { left: 10px; right: 10px; bottom: 14px; font-size: 0.6rem; word-break: break-all; }
+.gallery:not(.is-focused) .g-item__btn:hover,
+.gallery:not(.is-focused) .g-item__btn:focus-visible { transform: scale(1.03) translateY(-4%); }
+.g-item__btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--red); }
+.gallery.is-focused .g-item.is-current .g-item__btn { cursor: zoom-out; }
+.g-item .ph__kanji { font-size: clamp(3rem, 7vw, 6rem); }
+.g-item .ph__label { left: 10px; right: 10px; bottom: 12px; font-size: 0.6rem; word-break: break-all; }
 
-/* Counter · progress · arrows */
+/* Caption · counter · arrows */
 .gallery__ui {
   display: flex;
   align-items: center;
   gap: clamp(16px, 2vw, 28px);
-  margin-top: clamp(12px, 2vw, 24px);
+  margin-top: clamp(8px, 1.5vw, 20px);
+}
+.gallery__caption {
+  flex: 1;
+  min-width: 0;
+  font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 .gallery__count {
   font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
@@ -371,14 +344,6 @@
   white-space: nowrap;
 }
 .gallery__count b { font-weight: 500; color: var(--paper); }
-.gallery__bar { flex: 1; height: 1px; background: var(--line); }
-.gallery__bar span {
-  display: block;
-  height: 100%;
-  background: var(--red);
-  transform: scaleX(0);
-  transform-origin: left;
-}
 .gallery__nav { display: flex; gap: 10px; }
 .gallery__btn {
   display: grid;
@@ -395,6 +360,13 @@
 }
 .gallery__btn:hover:not(:disabled) { background: var(--red); border-color: var(--red); color: var(--cream); }
 .gallery__btn:disabled { opacity: 0.3; cursor: default; }
+.gallery__hint {
+  margin-top: 0.6rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 
 /* ── Highlights ── */
 .p-features__list {
@@ -525,65 +497,12 @@
 .p-footer a { transition: color 0.3s; }
 .p-footer a:hover { color: var(--red); }
 
-/* ── Lightbox ── */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 95;
-  display: grid;
-  place-items: center;
-  background: rgba(239, 233, 223, 0.97);
-}
-.lightbox[hidden] { display: none; }
-.lightbox__stage {
-  position: relative;
-  width: min(92vw, 1600px);
-  height: 84vh;
-}
-.lightbox__stage img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.lightbox__stage .ph { border-radius: 6px; }
-.lightbox__btn {
-  position: absolute;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: background 0.3s, border-color 0.3s, color 0.3s;
-}
-.lightbox__btn:hover { background: var(--red); border-color: var(--red); color: var(--cream); }
-.lightbox__close { top: 20px; right: 20px; }
-.lightbox__prev { left: 20px; top: 50%; margin-top: -24px; }
-.lightbox__next { right: 20px; top: 50%; margin-top: -24px; }
-.lightbox__count {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
 /* ── Responsive ── */
 @media (max-width: 899px) {
   .p-hero__scroll { display: none; }
   .p-meta { grid-template-columns: repeat(2, 1fr); }
-  .gallery { --h: 52vw; }
+  .gallery { --gw: 84vw; }
   .gallery__btn { width: 40px; height: 40px; }
   .p-features__list { grid-template-columns: 1fr; }
   .p-next__media { display: none; }
-  .lightbox__prev, .lightbox__next { top: auto; bottom: 16px; margin-top: 0; }
 }

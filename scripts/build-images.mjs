@@ -11,9 +11,11 @@
  *    → public/images/projects/<slug>/<file>-{960,1920}.{avif,webp}
  *    The <file> name is what you reference in src/data/projects.js
  *    (e.g. cover, desktop-1, mobile-2).
+ *    → public/images/projects/sizes.json  (each image's width × height, so the
+ *      gallery shows every picture complete, at its own shape)
  */
 import sharp from 'sharp';
-import { mkdir, readdir, stat } from 'node:fs/promises';
+import { mkdir, readdir, stat, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 
@@ -42,6 +44,8 @@ for (const { name, file } of HERO) {
 const PROJECTS_SRC = 'raw/projects';
 const IMAGE_EXT = /\.(png|jpe?g|webp)$/i;
 
+const sizes = {};   // "slug/file" → [width, height] — lets the site show images at their real shape
+
 if (existsSync(PROJECTS_SRC)) {
   for (const slug of await readdir(PROJECTS_SRC)) {
     const dir = path.join(PROJECTS_SRC, slug);
@@ -61,9 +65,12 @@ if (existsSync(PROJECTS_SRC)) {
         await base.clone().avif({ quality: 62, effort: 6 }).toFile(path.join(outDir, `${name}-${width}.avif`));
         await base.clone().webp({ quality: 84 }).toFile(path.join(outDir, `${name}-${width}.webp`));
       }
+      sizes[`${slug}/${name}`] = [meta.width, meta.height];
       console.log(`proj  ${slug}/${f}: ${meta.width}×${meta.height} → ${name}-{960,1920}`);
     }
   }
+  await mkdir(path.join(OUT, 'projects'), { recursive: true });
+  await writeFile(path.join(OUT, 'projects', 'sizes.json'), JSON.stringify(sizes, null, 2));
 }
 
 console.log('done.');

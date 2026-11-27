@@ -12,7 +12,6 @@ const esc = (s = '') =>
 const NUMERALS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 const pad = (n) => String(n).padStart(2, '0');
 const imgBase = (slug, file) => `/images/projects/${slug}/${file}`;
-const host = (url) => { try { return new URL(url).host; } catch { return url; } };
 
 /** <picture> for an optimized image, or a placeholder naming the file to add. */
 function media(p, file, { sizes, eager = false, alt = '' }, hasImage) {
@@ -21,7 +20,7 @@ function media(p, file, { sizes, eager = false, alt = '' }, hasImage) {
     return `<picture>
       <source type="image/avif" srcset="${b}-960.avif 960w, ${b}-1920.avif 1920w" sizes="${sizes}" />
       <img src="${b}-960.webp" srcset="${b}-960.webp 960w, ${b}-1920.webp 1920w" sizes="${sizes}"
-           alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" data-full="${b}-1920.webp" />
+           alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
     </picture>`;
   }
   return `<div class="ph" style="--c:${p.color}">
@@ -60,36 +59,40 @@ export function renderCards(projects, { hasImage }) {
 
 /* ───────────────────────── Project page ───────────────────────── */
 
-/** Horizontal swipe gallery: one slide per screenshot (browser or phone frame). */
-function renderGallery(p, hasImage) {
-  const slide = (s, index) => {
+/**
+ * 3D fly-to gallery: frameless pictures on an arc; positions are set in project/gallery.js.
+ * Each picture gets its real shape (--ar) so it's shown complete, never cropped.
+ * Until an image exists, `kind` gives the placeholder a typical shape.
+ */
+function renderGallery(p, hasImage, imageSize) {
+  const item = (s, index) => {
     const inner = media(p, s.file, {
-      sizes: s.kind === 'mobile' ? '(max-width: 899px) 30vw, 16vw' : '(max-width: 899px) 86vw, 64vw',
-      alt: s.caption || `${p.name} screenshot`,
+      sizes: s.kind === 'mobile' ? '(max-width: 899px) 60vw, 30vw' : '(max-width: 899px) 90vw, 66vw',
+      alt: s.caption || `${p.name} screenshot ${index + 1}`,
     }, hasImage);
-    const open = `<button type="button" class="shot__open" aria-label="Open image ${index + 1}">${inner}</button>`;
-    const frame = s.kind === 'mobile'
-      ? `<div class="phone">${open}</div>`
-      : `<div class="browser">
-           <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(p.live ? host(p.live) : `${p.slug}.app`)}</span></div>
-           ${open}
-         </div>`;
-    return `<figure class="shot shot--${s.kind}">${frame}${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;
+    const size = hasImage(p.slug, s.file) && imageSize(p.slug, s.file);
+    const ar = size ? (size[0] / size[1]).toFixed(4) : s.kind === 'mobile' ? '0.4615' : '1.6';
+    return `
+          <article class="g-item" style="--ar:${ar}" data-caption="${esc(s.caption || '')}">
+            <button type="button" class="g-item__btn" aria-label="Zoom into image ${index + 1}${s.caption ? `: ${esc(s.caption)}` : ''}">${inner}</button>
+          </article>`;
   };
 
   return `
       <div class="gallery" data-gallery>
-        <div class="gallery__track" tabindex="0" aria-label="${esc(p.name)} screenshots: swipe, drag or use the arrow keys">
-          ${p.gallery.map(slide).join('')}
-        </div>
-        <div class="gallery__ui">
-          <span class="gallery__count"><b>01</b> / ${pad(p.gallery.length)}</span>
-          <span class="gallery__bar" aria-hidden="true"><span></span></span>
-          <div class="gallery__nav">
-            <button type="button" class="gallery__btn" data-dir="-1" aria-label="Previous screenshot">←</button>
-            <button type="button" class="gallery__btn" data-dir="1" aria-label="Next screenshot">→</button>
+        <div class="gallery__stage">
+          <div class="gallery__scene">${p.gallery.map(item).join('')}
           </div>
         </div>
+        <div class="gallery__ui">
+          <p class="gallery__caption" aria-live="polite"></p>
+          <span class="gallery__count"><b>01</b> / ${pad(p.gallery.length)}</span>
+          <div class="gallery__nav">
+            <button type="button" class="gallery__btn" data-dir="-1" aria-label="Previous image">←</button>
+            <button type="button" class="gallery__btn" data-dir="1" aria-label="Next image">→</button>
+          </div>
+        </div>
+        <p class="gallery__hint">Drag to browse · click to zoom</p>
       </div>`;
 }
 
@@ -109,7 +112,7 @@ export function renderNav({ home, light = false }) {
   </header>`;
 }
 
-export function renderProjectPage(projects, index, { hasImage }) {
+export function renderProjectPage(projects, index, { hasImage, imageSize }) {
   const p = projects[index];
   const next = projects[(index + 1) % projects.length];
   const num = pad(index + 1);
@@ -198,7 +201,7 @@ export function renderProjectPage(projects, index, { hasImage }) {
         <h2 class="section__title">Gallery</h2>
         <span class="section__jp" aria-hidden="true">画像</span>
       </div>
-      ${renderGallery(p, hasImage)}
+      ${renderGallery(p, hasImage, imageSize)}
     </section>
 
     <!-- ───────── 参 Highlights ───────── -->
@@ -252,15 +255,6 @@ export function renderProjectPage(projects, index, { hasImage }) {
       <a href="#top">Back to top ↑</a>
     </footer>
   </main>
-
-  <!-- Lightbox -->
-  <div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
-    <button type="button" class="lightbox__btn lightbox__close" aria-label="Close">✕</button>
-    <button type="button" class="lightbox__btn lightbox__prev" aria-label="Previous image">←</button>
-    <div class="lightbox__stage"></div>
-    <button type="button" class="lightbox__btn lightbox__next" aria-label="Next image">→</button>
-    <span class="lightbox__count"></span>
-  </div>
 
   <script type="module" src="/src/project.js"></script>
 </body>

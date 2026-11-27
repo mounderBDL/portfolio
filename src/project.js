@@ -6,7 +6,6 @@ import { initSmoothScroll } from './sections/smooth.js';
 import { initNav, initNavTheme } from './sections/nav.js';
 import { initLayers } from './sections/layer.js';
 import { initReveals, initWordLight } from './sections/reveal.js';
-import { initLightbox } from './project/lightbox.js';
 import { initGallery } from './project/gallery.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -14,7 +13,6 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lenis = initSmoothScroll(reduced);
 initNav(lenis);
-initLightbox(lenis);
 initNavTheme();
 initLayers(reduced);
 
@@ -22,7 +20,7 @@ const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
 
 fontsReady.then(() => {
   initReveals(reduced);
-  initGallery(reduced);
+  initGallery(reduced, lenis);
   document.querySelectorAll('.p-overview__text p').forEach((p) => initWordLight(p, reduced));
 
   if (!reduced) {

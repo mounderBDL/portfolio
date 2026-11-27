@@ -25,8 +25,14 @@ async function load() {
   return { projects, render };
 }
 
+const SIZES = path.join(IMAGES, 'sizes.json');   // written by `npm run images`
+
 const helpers = {
   hasImage: (slug, file) => !!file && fs.existsSync(path.join(IMAGES, slug, `${file}-960.webp`)),
+  /** [width, height] of an image, so it can be shown at its real shape (no cropping) */
+  imageSize: (slug, file) => {
+    try { return JSON.parse(fs.readFileSync(SIZES, 'utf8'))[`${slug}/${file}`] ?? null; } catch { return null; }
+  },
 };
 
 function writeStubs(projects) {

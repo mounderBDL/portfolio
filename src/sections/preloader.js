@@ -43,8 +43,8 @@ export function runPreloader({ reduced, lenis, fontsReady }) {
     tl.from('.preloader__center', { autoAlpha: 0, y: 20, duration: 0.6, ease: 'expo.out' })
       .to(state, {
         v: 100,
-        duration: 2,
-        ease: 'power3.inOut',
+        duration: 2.5,
+        ease: 'power1.inOut',   // gentle: every number and kanji stays readable
         onUpdate: () => {
           count.textContent = String(Math.round(state.v)).padStart(3, '0');
           const i = Math.min(GLYPHS.length - 1, Math.floor((state.v / 100) * GLYPHS.length));
@@ -60,7 +60,7 @@ export function runPreloader({ reduced, lenis, fontsReady }) {
         tl.pause();
         Promise.race([fontsReady, wait(3000)]).then(() => tl.resume());
       })
-      .to('.preloader__center', { autoAlpha: 0, scale: 0.92, duration: 0.5, ease: 'power2.in' }, '+=0.15')
+      .to('.preloader__center', { autoAlpha: 0, scale: 0.92, duration: 0.5, ease: 'power2.in' }, '+=0.4')   // short hold on 100
       .addLabel('open')
       .to('.shoji--left', { xPercent: -100, duration: 1.2, ease: 'expo.inOut' }, 'open')
       .to('.shoji--right', { xPercent: 100, duration: 1.2, ease: 'expo.inOut' }, 'open')

@@ -22,19 +22,24 @@ export function initContact(reduced) {
 
   const label = btn.querySelector('.magnetic__label');
   const opts = { duration: 0.6, ease: 'power3.out' };
-  const bx = gsap.quickTo(btn, 'x', opts);
-  const by = gsap.quickTo(btn, 'y', opts);
-  const lx = gsap.quickTo(label, 'x', opts);
-  const ly = gsap.quickTo(label, 'y', opts);
+  let follow = null;   // quickTo setters — rebuilt after each spring-back, which kills them
 
   wrap.addEventListener('pointermove', (e) => {
+    if (!follow) {
+      gsap.killTweensOf([btn, label]);   // stop the spring-back if it's still running
+      follow = {
+        bx: gsap.quickTo(btn, 'x', opts), by: gsap.quickTo(btn, 'y', opts),
+        lx: gsap.quickTo(label, 'x', opts), ly: gsap.quickTo(label, 'y', opts),
+      };
+    }
     const r = wrap.getBoundingClientRect();
     const dx = e.clientX - (r.left + r.width / 2);
     const dy = e.clientY - (r.top + r.height / 2);
-    bx(dx * 0.35); by(dy * 0.35);
-    lx(dx * 0.15); ly(dy * 0.15);
+    follow.bx(dx * 0.35); follow.by(dy * 0.35);
+    follow.lx(dx * 0.15); follow.ly(dy * 0.15);
   });
   wrap.addEventListener('pointerleave', () => {
+    follow = null;
     gsap.to([btn, label], { x: 0, y: 0, duration: 1, ease: 'elastic.out(1, 0.4)', overwrite: true });
   });
 }

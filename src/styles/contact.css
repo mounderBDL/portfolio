@@ -43,6 +43,7 @@
 
 /* Magnetic button — the wrapper widens the "pull" zone */
 .magnetic-wrap { padding: 32px; margin: -32px; }
+@media (hover: none) { .magnetic-wrap { padding: 0; margin: 0; } }   /* no magnet on touch, so no wide pull zone */
 .magnetic {
   display: grid;
   place-items: center;
@@ -78,5 +79,5 @@
   color: var(--muted);
 }
 .footer__links { display: flex; gap: 1.5rem; }
-.footer a { transition: color 0.3s; }
+.footer a { display: inline-block; padding-block: 12px; margin-block: -12px; transition: color 0.3s; }   /* bigger tap area, same layout */
 .footer a:hover { color: var(--red); }

@@ -92,5 +92,6 @@
 
 @media (max-width: 760px) {
   .job { grid-template-columns: 1fr; gap: 6px; padding-left: 40px; }
+  .job__tag { font-size: 0.72rem; }
   .job__when { flex-direction: row; align-items: center; gap: 0.8rem; padding-top: 0.2rem; }
 }

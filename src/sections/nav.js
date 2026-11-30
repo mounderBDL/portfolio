@@ -25,6 +25,38 @@ export function initNavTheme() {
   ScrollTrigger.addEventListener('refresh', update);
 }
 
+/** Phone menu: the toggle opens a full-screen list of the sections. */
+function initMenu(nav, lenis) {
+  const toggle = nav.querySelector('.nav__toggle');
+  const menu = document.getElementById('menu');
+  if (!toggle || !menu) return;
+
+  let open = false;
+  const set = (v) => {
+    if (open === v) return;
+    open = v;
+    menu.classList.toggle('is-open', v);
+    nav.classList.toggle('nav--menu-open', v);
+    menu.inert = !v;
+    toggle.setAttribute('aria-expanded', String(v));
+    toggle.setAttribute('aria-label', v ? 'Close menu' : 'Open menu');
+    if (v) { lenis?.stop(); menu.querySelector('a')?.focus({ preventScroll: true }); }
+    else lenis?.start();
+  };
+
+  toggle.addEventListener('click', () => {
+    const wasOpen = open;
+    set(!open);
+    if (wasOpen) toggle.focus();
+  });
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && open) { set(false); toggle.focus(); }
+  });
+  // Close it if the screen grows past phone size (rotation, resize)
+  window.matchMedia('(min-width: 701px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+}
+
 export function initNav(lenis) {
   const nav = document.querySelector('.nav');
 
@@ -35,6 +67,8 @@ export function initNav(lenis) {
     onUpdate: (self) => nav.classList.toggle('is-hidden', self.direction === 1),
     onLeaveBack: () => nav.classList.remove('is-hidden'),
   });
+
+  initMenu(nav, lenis);
 
   // Smooth anchor links
   document.querySelectorAll('a[href^="#"]').forEach((link) => {

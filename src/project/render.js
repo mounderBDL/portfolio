@@ -100,7 +100,7 @@ export function renderNav({ home, light = false }) {
   const h = home ? '' : '/';
   return `
   <header class="nav${light ? ' nav--on-dark' : ''}">
-    <a href="${home ? '#top' : '/'}" class="hanko" aria-label="Mounder Boudellioua — home"><span>ム</span><span>ブ</span></a>
+    <a href="${home ? '#top' : '/'}" class="logo" aria-label="Mounder Boudellioua — home"></a>
     <nav aria-label="Main">
       <ul class="nav__links">
         <li><a href="${h}#about"><span class="jp">私</span>About</a></li>
@@ -109,7 +109,20 @@ export function renderNav({ home, light = false }) {
         <li><a href="${h}#contact"><span class="jp">連絡</span>Contact</a></li>
       </ul>
     </nav>
-  </header>`;
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+  </header>
+  <!-- Phone menu (sections/nav.js) -->
+  <div class="menu" id="menu" inert>
+    <nav aria-label="Menu">
+      <ol class="menu__list">
+        <li style="--i:0"><a href="${h}#about"><span class="menu__num">01</span><span class="menu__name">About</span><span class="menu__jp" lang="ja">私</span></a></li>
+        <li style="--i:1"><a href="${h}#work"><span class="menu__num">02</span><span class="menu__name">Work</span><span class="menu__jp" lang="ja">作品</span></a></li>
+        <li style="--i:2"><a href="${h}#experience"><span class="menu__num">03</span><span class="menu__name">Experience</span><span class="menu__jp" lang="ja">経歴</span></a></li>
+        <li style="--i:3"><a href="${h}#contact"><span class="menu__num">04</span><span class="menu__name">Contact</span><span class="menu__jp" lang="ja">連絡</span></a></li>
+      </ol>
+    </nav>
+    <p class="menu__foot">Mounder Boudellioua · Software Engineer</p>
+  </div>`;
 }
 
 export function renderProjectPage(projects, index, { hasImage, imageSize }) {
@@ -135,7 +148,8 @@ export function renderProjectPage(projects, index, { hasImage, imageSize }) {
   <title>${esc(p.name)} — Mounder Boudellioua</title>
   <meta name="description" content="${esc(p.tagline)}" />
   <meta name="theme-color" content="#0b0b0c" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />

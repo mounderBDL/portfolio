@@ -12,7 +12,6 @@
   --night: #0b0b0c;        /* always-dark surfaces */
 }
 .project-page ::selection { color: var(--cream); }
-.project-page .hanko { color: var(--cream); }
 .project-page .grain { opacity: 0.05; }
 
 /* ── Hero: dark section holding a card with the cover as its background ── */
@@ -494,7 +493,7 @@
   font-size: 0.85rem;
   color: var(--muted);
 }
-.p-footer a { transition: color 0.3s; }
+.p-footer a { display: inline-block; padding-block: 12px; margin-block: -12px; transition: color 0.3s; }   /* bigger tap area, same layout */
 .p-footer a:hover { color: var(--red); }
 
 /* ── Responsive ── */

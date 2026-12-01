@@ -31,13 +31,23 @@ function media(p, file, { sizes, eager = false, alt = '' }, hasImage) {
 
 /* ───────────────────────── Home page cards ───────────────────────── */
 
+/** True for a dark #rrggbb colour — the card number then switches to cream */
+function isDark(hex) {
+  const m = /^#([0-9a-f]{6})$/i.exec(hex || '');
+  if (!m) return false;
+  const n = parseInt(m[1], 16);
+  return 0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255) < 128;
+}
+
 export function renderCards(projects, { hasImage }) {
   return projects
     .map((p, i) => {
       const hasCover = hasImage(p.slug, p.cover);
+      const contain = hasCover && p.cardFit === 'contain';
+      const darkBg = contain && isDark(p.cardBg);
       return `
         <a class="card" href="/work/${esc(p.slug)}/" style="--c:${p.color}">
-          <div class="card__media${hasCover && p.cardFit === 'contain' ? ' card__media--contain' : ''}"
+          <div class="card__media${contain ? ' card__media--contain' : ''}${darkBg ? ' card__media--dark' : ''}"
                style="view-transition-name: project-${esc(p.slug)}${p.cardBg ? `; --card-bg:${p.cardBg}` : ''}">
             ${hasCover
               ? media(p, p.cover, { sizes: '(max-width: 899px) 100vw, 40vw', alt: '' }, hasImage)

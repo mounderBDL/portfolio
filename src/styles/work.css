@@ -1,4 +1,4 @@
-/* Desktop: the section is pinned and the track slides horizontally */
+/* The section is pinned and the track slides horizontally (desktop and phones) */
 .work {
   height: 100svh;
   min-height: 640px;
@@ -84,6 +84,7 @@
 .card__media--contain { background: var(--card-bg, var(--ink-2)); }
 .card__media--contain picture img { object-fit: contain; }
 .card__media--contain .card__num { color: var(--ink); }
+.card__media--dark .card__num { color: var(--paper); }   /* dark backgrounds: cream number */
 
 /* "View project" pill on hover */
 .card__view {
@@ -164,7 +165,26 @@
   transform-origin: left;
 }
 
-/* Mobile / reduced motion: a normal vertical stack */
+/* Phones: cards nearly full width, with the next one peeking in */
+@media (max-width: 899px) {
+  .work {
+    min-height: 0;
+    padding: 84px 0 24px;
+  }
+  .work .section__head { margin-bottom: 20px; }
+  .work__track { gap: 16px; }
+  .card { width: 84vw; }
+  .card--end { width: 62vw; }
+  .card__kanji { font-size: clamp(6rem, 34vw, 11rem); }
+  .card__info { padding-top: 0.9rem; }
+  .work__progress { margin-top: 18px; }
+}
+/* Touch screens have no hover, so the "View project" pill is always shown */
+@media (hover: none) {
+  .card__view { opacity: 1; transform: none; }
+}
+
+/* Reduced motion: a normal vertical stack */
 .work--stack {
   height: auto;
   min-height: 0;

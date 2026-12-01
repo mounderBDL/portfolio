@@ -1,8 +1,9 @@
 import { gsap } from 'gsap';
 
 /**
- * Desktop: pin the section and slide the cards horizontally, with the big
- * kanji parallaxing inside each card. Mobile / reduced motion: vertical stack.
+ * Pin the section and slide the cards horizontally while the page scrolls,
+ * with the big kanji parallaxing inside each card — on desktop and phones.
+ * Reduced motion: a plain vertical stack.
  */
 export function initWork(reduced) {
   const section = document.querySelector('.work');
@@ -15,51 +16,37 @@ export function initWork(reduced) {
     return;
   }
 
-  const mm = gsap.matchMedia();
+  const phone = window.matchMedia('(max-width: 899px)');
+  const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
+  // Phones scroll a bit less for the same slide, so the section doesn't feel endless
+  const scrollLength = () => distance() * (phone.matches ? 0.75 : 1);
 
-  mm.add('(min-width: 900px)', () => {
-    const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-
-    const slide = gsap.to(track, {
-      x: () => -distance(),
-      ease: 'none',
-      scrollTrigger: {
-        trigger: section,
-        start: 'top top',
-        end: () => `+=${distance()}`,
-        pin: true,
-        scrub: 1,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => gsap.set(bar, { scaleX: self.progress }),
-      },
-    });
-
-    track.querySelectorAll('.card__kanji').forEach((kanji) => {
-      gsap.fromTo(kanji, { xPercent: -25 }, {
-        xPercent: 25,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: kanji.closest('.card'),
-          containerAnimation: slide,
-          start: 'left right',
-          end: 'right left',
-          scrub: true,
-        },
-      });
-    });
+  const slide = gsap.to(track, {
+    x: () => -distance(),
+    ease: 'none',
+    scrollTrigger: {
+      trigger: section,
+      start: 'top top',
+      end: () => `+=${scrollLength()}`,
+      pin: true,
+      anticipatePin: 1,               // avoids a jump as the pin starts on touch scrolling
+      scrub: 1,
+      invalidateOnRefresh: true,
+      onUpdate: (self) => gsap.set(bar, { scaleX: self.progress }),
+    },
   });
 
-  mm.add('(max-width: 899px)', () => {
-    section.classList.add('work--stack');
-    track.querySelectorAll('.card').forEach((card) => {
-      gsap.from(card, {
-        y: 60,
-        autoAlpha: 0,
-        duration: 1.1,
-        ease: 'expo.out',
-        scrollTrigger: { trigger: card, start: 'top 88%' },
-      });
+  track.querySelectorAll('.card__kanji').forEach((kanji) => {
+    gsap.fromTo(kanji, { xPercent: -25 }, {
+      xPercent: 25,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: kanji.closest('.card'),
+        containerAnimation: slide,
+        start: 'left right',
+        end: 'right left',
+        scrub: true,
+      },
     });
-    return () => section.classList.remove('work--stack');
   });
 }

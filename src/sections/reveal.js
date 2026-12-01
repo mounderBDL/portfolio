@@ -21,7 +21,7 @@ export function initReveals(reduced) {
     const num = head.querySelector('.section__num');
     const title = head.querySelector('.section__title');
     const jp = head.querySelector('.section__jp');
-    const split = SplitText.create(title, { type: 'chars' });
+    const split = SplitText.create(title, { type: 'words, chars' });   // words keep each word on one line
 
     gsap.timeline({ scrollTrigger: { trigger: head, start: 'top 85%' } })
       .from(num, { rotate: -90, scale: 0.4, autoAlpha: 0, duration: 1.1, ease: 'expo.out' })

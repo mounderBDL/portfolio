@@ -113,6 +113,11 @@ ul { list-style: none; }
   .section__jp { display: none; }
 }
 
+/* Phones: titles scale with the screen so the longest one (Selected Work) fits on one line */
+@media (max-width: 600px) {
+  .section__title { font-size: min(2.4rem, 8.6vw); }
+}
+
 /* ── Section themes: flip the tokens so everything inside follows ── */
 .section--light {
   --ink: #efe9df;

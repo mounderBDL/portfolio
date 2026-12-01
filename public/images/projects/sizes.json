@@ -1,11 +1,11 @@
 {
   "lunelle/cover": [
-    1896,
-    873
+    1884,
+    868
   ],
   "lunelle/desktop-1": [
-    1896,
-    873
+    1884,
+    868
   ],
   "lunelle/desktop-2": [
     1893,
@@ -18,6 +18,38 @@
   "lunelle/desktop-4": [
     1890,
     870
+  ],
+  "lunelle/desktop-5": [
+    1882,
+    865
+  ],
+  "lunelle/mobile-1": [
+    591,
+    1280
+  ],
+  "lunelle/mobile-2": [
+    591,
+    1280
+  ],
+  "lunelle/mobile-3": [
+    591,
+    1280
+  ],
+  "nexusai/cover": [
+    1911,
+    865
+  ],
+  "nexusai/desktop-1": [
+    1911,
+    865
+  ],
+  "nexusai/desktop-2": [
+    1897,
+    861
+  ],
+  "nexusai/desktop-3": [
+    1894,
+    859
   ],
   "smartdzmeal/cover": [
     1903,

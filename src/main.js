@@ -15,6 +15,9 @@ import { initExperience } from './sections/experience.js';
 import { initContact } from './sections/contact.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
+// Phones: the address bar showing/hiding changes the screen height — don't
+// recalculate every pin for that (it makes pinned sections jump)
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.toggle('reduced', reduced);

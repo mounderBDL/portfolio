@@ -21,10 +21,11 @@ export const projects = [
     ],
     gallery: [
       { file: 'desktop-1', kind: 'desktop', caption: 'Home page' },
+      { file: 'desktop-5', kind: 'desktop', caption: 'Story section' },
+      { file: 'mobile-1', kind: 'mobile', caption: 'Mobile products page' },
+      { file: 'mobile-2', kind: 'mobile', caption: 'Mobile packs page' },
+      { file: 'mobile-3', kind: 'mobile', caption: 'Mobile cart' },
       { file: 'desktop-2', kind: 'desktop', caption: 'Lunelle studio (home screen)' },
-      { file: 'mobile-1', kind: 'mobile', caption: 'TODO — Mobile home' },
-      { file: 'mobile-2', kind: 'mobile', caption: 'TODO — Mobile menu' },
-      { file: 'mobile-3', kind: 'mobile', caption: 'TODO — Mobile detail' },
       { file: 'desktop-3', kind: 'desktop', caption: 'Lunelle studio (products screen)' },
       { file: 'desktop-4', kind: 'desktop', caption: 'Lunelle studio (orders screen)' },
     ],
@@ -68,6 +69,8 @@ export const projects = [
     live: 'https://smartdzmeal.netlify.app/',
     repo: null,
     cover: 'cover',
+    cardFit: 'contain',
+    cardBg: '#130f26',
     overview: [
       'Logging meals by hand takes minutes and most people give up. The food recognition apps that exist barely know Algerian cuisine, only give one opaque calorie number, and stop working without an internet connection.',
       'SmartDzMeal is my master’s thesis project, built in a team of two. You take a photo of your meal, an on-device model recognises the dish, and the app breaks it down into its ingredients with default portions that you can adjust before saving it to your daily log.',
@@ -119,22 +122,23 @@ export const projects = [
     color: '#9a7432',
     year: '2026',
     tagline: 'An internal AI assistant for a textile manufacturer that reads the company inbox, drafts professional replies and answers staff through a chat agent that uses tools.',
-    role: 'Full-Stack & AI Developer',
+    role: 'Full-Stack Developer',
     type: 'Internal web app · AI agent',
-    stack: ['React', 'FastAPI', 'PostgreSQL', 'Gemini'],
+    stack: ['React', 'FastAPI', 'PostgreSQL'],
     live: null,
     repo: null,
     cover: 'cover',
+    cardFit: 'contain',
+    cardBg: '#020618',
     overview: [
-      'The commercial team of a textile manufacturer answers a steady stream of emails from customers, suppliers and logistics partners, mostly in French and mostly by hand.',
-      'NexusAI brings that work into one private web app. It pulls new emails from the company mailbox on its own, lets Gemini draft a professional reply in the company’s language and tone, and leaves the final review and send to the team.',
+      'The commercial team of a textile manufacturer answers a steady stream of emails from customers, suppliers and logistics partners.',
+      'NexusAI brings that work into one private web app. It pulls new emails from the company mailbox on its own, lets the ai model using gemini API draft a professional reply in the company’s language and tone, and leaves the final review and send to the team.',
       'Next to the inbox, a chat assistant lets staff ask questions in plain language. It works as an agent: it decides when to call tools such as listing emails or drafting a reply, and shows each step it took.',
     ],
     gallery: [
-      { file: 'desktop-1', kind: 'desktop', caption: 'Dashboard' },
+      { file: 'desktop-1', kind: 'desktop', caption: 'Login page' },
       { file: 'desktop-2', kind: 'desktop', caption: 'Inbox & AI-drafted reply' },
       { file: 'desktop-3', kind: 'desktop', caption: 'NexusAI chat assistant' },
-      { file: 'desktop-4', kind: 'desktop', caption: 'Mailbox settings' },
     ],
     features: [
       {
@@ -143,11 +147,7 @@ export const projects = [
       },
       {
         title: 'AI-drafted replies, human-approved',
-        text: 'Gemini writes a ready-to-send reply in the company’s language and tone. It never invents details, and asks politely for anything missing. The team reviews and edits it, then sends it over SMTP, with every email tracked from New to Draft to Sent.',
-      },
-      {
-        title: 'A chat agent with tools',
-        text: 'The assistant uses Gemini function calling to list emails or draft replies on its own, chaining up to five tool calls per question. Each call appears as a card in the chat, and conversations are saved as sessions. Tools for the company database and documents are planned, and until then the agent says plainly that they aren’t connected.',
+        text: 'The ai model writes a ready-to-send reply in the company’s language and tone. It never invents details, and asks politely for anything missing. The team reviews and edits it, then sends it over SMTP, with every email tracked from New to Draft to Sent.',
       },
       {
         title: 'Resilient AI calls',

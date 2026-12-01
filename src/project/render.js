@@ -11,6 +11,8 @@ const esc = (s = '') =>
 
 const NUMERALS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 const pad = (n) => String(n).padStart(2, '0');
+/** Up-right arrow as an SVG (the arrow character turns into an emoji on phones) */
+const ARROW = '<svg class="i-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const imgBase = (slug, file) => `/images/projects/${slug}/${file}`;
 
 /** <picture> for an optimized image, or a placeholder naming the file to add. */
@@ -53,7 +55,7 @@ export function renderCards(projects, { hasImage }) {
               ? media(p, p.cover, { sizes: '(max-width: 899px) 100vw, 40vw', alt: '' }, hasImage)
               : `<div class="card__bg"></div><span class="card__kanji" aria-hidden="true">${esc(p.kanji)}</span>`}
             <span class="card__num">${pad(i + 1)}</span>
-            <span class="card__view" aria-hidden="true">View project ↗</span>
+            <span class="card__view" aria-hidden="true">View project ${ARROW}</span>
           </div>
           <div class="card__info">
             <div>
@@ -198,8 +200,8 @@ export function renderProjectPage(projects, index, { hasImage, imageSize }) {
       </dl>
 
       ${p.live || p.repo ? `<div class="p-links">
-        ${p.live ? `<a class="btn btn--primary" href="${esc(p.live)}" target="_blank" rel="noopener">Visit live <span aria-hidden="true">↗</span></a>` : ''}
-        ${p.repo ? `<a class="btn" href="${esc(p.repo)}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>` : ''}
+        ${p.live ? `<a class="btn btn--primary" href="${esc(p.live)}" target="_blank" rel="noopener">Visit live ${ARROW}</a>` : ''}
+        ${p.repo ? `<a class="btn" href="${esc(p.repo)}" target="_blank" rel="noopener">GitHub ${ARROW}</a>` : ''}
       </div>` : ''}
     </section>
 

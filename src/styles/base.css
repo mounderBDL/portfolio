@@ -25,6 +25,15 @@ ul { list-style: none; }
 
 .jp { font-family: var(--f-jp-sans); }
 
+/* Up-right arrow icon (SVG from project/render.js) — sits on the text line like a glyph */
+.i-arrow {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.15em;
+  vertical-align: -0.05em;
+}
+
 /* Pill tag — used by project cards and project pages */
 .tag {
   padding: 0.2rem 0.65rem;

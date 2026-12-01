@@ -177,6 +177,9 @@
   .card--end { width: 62vw; }
   .card__kanji { font-size: clamp(6rem, 34vw, 11rem); }
   .card__info { padding-top: 0.9rem; }
+  /* Room for two rows of tags on every card, so all images get the same height
+     whether a card's tags wrap or not */
+  .card__tags { min-height: 61px; align-content: flex-start; }
   .work__progress { margin-top: 18px; }
 }
 /* Touch screens have no hover, so the "View project" pill is always shown */

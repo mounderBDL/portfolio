@@ -320,6 +320,10 @@
     margin-left: calc(var(--art) / -2);
     opacity: 0.4;
   }
+  /* The samurai sits on red: dimming it lets the red wash over it, so it stays stronger */
+  .hero__reveal .hero__art {
+    opacity: 0.78;
+  }
   .hero__label,
   .hero__code,
   .hero__side { display: none; }

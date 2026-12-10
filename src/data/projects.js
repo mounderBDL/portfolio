@@ -9,7 +9,7 @@ export const projects = [
     role: 'Full-Stack Developer',
     type: 'Web platform',
     stack: ['Next.js', 'Spring Boot', 'PostgreSQL', 'Docker'],
-    live: 'https://lunelle.cloud',         
+    live: 'https://lunellescents.com',         
     repo: null,                            
     cover: 'cover',
     cardFit: 'contain',
